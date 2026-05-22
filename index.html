@@ -1,0 +1,2774 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>推广三组项目管理</title>
+  <style>
+:root {
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #1d2433;
+  --muted: #687083;
+  --line: #dfe3ea;
+  --orange: #f0782a;
+  --orange-strong: #d85d17;
+  --teal: #168c89;
+  --blue: #2563eb;
+  --red: #c93535;
+  --yellow: #b88400;
+  --shadow: 0 12px 32px rgba(28, 38, 60, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, #f7f8fb 0%, #eef2f6 100%);
+  color: var(--ink);
+  font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+}
+
+.sidebar {
+  background: linear-gradient(180deg, #202631 0%, #171d27 100%);
+  color: #fff;
+  padding: 24px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--orange);
+  font-weight: 800;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.3;
+}
+
+.brand p {
+  margin: 4px 0 0;
+  color: #b9c1cf;
+  font-size: 12px;
+}
+
+.nav {
+  display: grid;
+  gap: 6px;
+}
+
+.nav-item {
+  border: 0;
+  background: transparent;
+  color: #dce2ed;
+  text-align: left;
+  padding: 11px 12px;
+  border-radius: 8px;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: rgba(240, 120, 42, 0.16);
+  color: #fff;
+}
+
+.main {
+  padding: 24px 32px;
+  min-width: 0;
+  max-width: none;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  align-items: flex-end;
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--orange-strong);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+h2,
+h3 {
+  margin: 0;
+}
+
+h2 {
+  font-size: 26px;
+}
+
+h3 {
+  font-size: 17px;
+}
+
+.top-actions,
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.notice {
+  background: #fff7ed;
+  border: 1px solid #ffd8b5;
+  color: #7a3a08;
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-bottom: 18px;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.metric,
+.panel,
+.member-card,
+.task-card,
+.mini-metric {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+.metric {
+  padding: 18px;
+  display: grid;
+  align-content: center;
+  min-height: 126px;
+}
+
+.metric span,
+.metric small,
+.hint,
+.meta {
+  color: var(--muted);
+}
+
+.metric strong {
+  display: block;
+  margin: 8px 0 4px;
+  font-size: 30px;
+}
+
+.two-column,
+.split-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(360px, 0.8fr);
+  gap: 16px;
+}
+
+.panel {
+  padding: 18px;
+  min-width: 0;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  margin-bottom: 16px;
+}
+
+.list {
+  display: grid;
+  gap: 10px;
+}
+
+.list-item {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px;
+  background: #fbfcfe;
+}
+
+.list-item h4 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.list-item p {
+  margin: 5px 0;
+  color: var(--muted);
+  line-height: 1.55;
+  max-width: 1120px;
+}
+
+.primary-btn,
+.secondary-btn,
+.ghost-btn,
+.text-btn,
+.icon-btn,
+.small-btn,
+.danger-btn {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  min-height: 36px;
+  padding: 0 12px;
+}
+
+.primary-btn {
+  color: #fff;
+  background: var(--orange);
+}
+
+.primary-btn:hover {
+  background: var(--orange-strong);
+}
+
+.secondary-btn {
+  color: var(--orange-strong);
+  background: #fff7ed;
+  border-color: #ffc691;
+}
+
+.ghost-btn {
+  background: #fff;
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+.text-btn {
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  padding: 0;
+}
+
+.icon-btn {
+  width: 36px;
+  padding: 0;
+  background: #f1f3f7;
+  color: var(--ink);
+}
+
+.small-btn {
+  min-height: 30px;
+  font-size: 13px;
+  background: #eef3ff;
+  color: var(--blue);
+  border-color: #cfdcff;
+}
+
+.danger-btn {
+  min-height: 30px;
+  font-size: 13px;
+  background: #fff0f0;
+  color: var(--red);
+  border-color: #ffcaca;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.field.compact,
+.field.inline {
+  min-width: 160px;
+}
+
+.field.required > span::after {
+  content: " *";
+  color: var(--red);
+  font-weight: 700;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  padding: 10px 11px;
+  min-height: 40px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input.invalid,
+select.invalid,
+textarea.invalid {
+  border-color: var(--red);
+  background: #fff7f7;
+  box-shadow: 0 0 0 3px rgba(201, 53, 53, 0.1);
+}
+
+.error {
+  min-height: 16px;
+  color: var(--red);
+  font-size: 12px;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.member-card {
+  padding: 15px;
+}
+
+.member-card h4,
+.task-card h4 {
+  margin: 0 0 8px;
+}
+
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.row-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.tag,
+.status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  border-radius: 999px;
+  padding: 0 9px;
+  font-size: 12px;
+  background: #eef1f5;
+  color: #475064;
+}
+
+.tag.orange,
+.status-active,
+.status-pending {
+  background: #fff0e3;
+  color: #a44810;
+}
+
+.tag.teal,
+.status-done {
+  background: #e4f7f4;
+  color: #13746f;
+}
+
+.status-blocked,
+.level-red {
+  background: #ffe8e8;
+  color: var(--red);
+}
+
+.level-yellow {
+  background: #fff6d9;
+  color: var(--yellow);
+}
+
+.level-orange {
+  background: #fff0e3;
+  color: #a44810;
+}
+
+.status-new {
+  background: #eef1f5;
+  color: #475064;
+}
+
+.table-wrap {
+  overflow: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  color: var(--muted);
+  font-weight: 700;
+  background: #fafbfc;
+}
+
+td,
+th {
+  white-space: normal;
+}
+
+td:nth-child(5),
+td:nth-child(7),
+th:nth-child(5),
+th:nth-child(7) {
+  white-space: nowrap;
+}
+
+.kanban {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(260px, 1fr));
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  max-height: 560px;
+}
+
+.kanban-col {
+  background: #eef1f5;
+  border-radius: 8px;
+  padding: 10px;
+  min-height: 260px;
+  max-height: 540px;
+  overflow-y: auto;
+}
+
+.kanban-col h3 {
+  font-size: 14px;
+  margin-bottom: 10px;
+  color: #475064;
+}
+
+.task-card {
+  padding: 12px;
+  margin-bottom: 10px;
+  box-shadow: none;
+}
+
+.task-card p {
+  margin: 6px 0;
+  color: var(--muted);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.task-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.task-panel {
+  margin-top: 16px;
+}
+
+.mini-metrics {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(120px, 1fr));
+  gap: 10px;
+  margin: 12px 0 16px;
+}
+
+.mini-metric {
+  padding: 12px;
+}
+
+.mini-metric span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.mini-metric strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 22px;
+}
+
+.bar-list {
+  display: grid;
+  gap: 14px;
+}
+
+.bar-item {
+  display: grid;
+  gap: 7px;
+}
+
+.bar-item > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+}
+
+.bar-item strong {
+  color: var(--ink);
+}
+
+.bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: #eef1f5;
+  overflow: hidden;
+}
+
+.bar-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--orange), var(--teal));
+}
+
+.todo-list {
+  margin: 10px 0 0;
+  padding: 0;
+  color: var(--ink);
+  list-style: none;
+}
+
+.todo-list li {
+  margin: 5px 0;
+  line-height: 1.45;
+}
+
+.daily-task {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+  min-width: 0;
+}
+
+.daily-task.done label {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.daily-task.delayed {
+  background: #fff8e5;
+}
+
+.daily-task.suspended {
+  color: var(--muted);
+}
+
+.task-remark {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.todo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.todo-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+  font-weight: 600;
+}
+
+.todo-title span {
+  overflow-wrap: anywhere;
+}
+
+.todo-title input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  min-height: 14px;
+  flex: 0 0 auto;
+}
+
+.todo-meta {
+  color: var(--muted);
+}
+
+.todo-note {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f6f8fb;
+}
+
+.special-box {
+  margin: 10px 0;
+  padding: 12px;
+  border-left: 4px solid var(--orange);
+  background: #fff7ed;
+  color: #7a3a08;
+  border-radius: 6px;
+}
+
+.daily-task-editor {
+  display: grid;
+  gap: 10px;
+}
+
+.daily-task-edit {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) 170px auto;
+  gap: 10px;
+  align-items: end;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fbfcfe;
+}
+
+.daily-content p,
+.daily-section p,
+.special-box p {
+  overflow-wrap: anywhere;
+}
+
+.panel,
+.list-item,
+.daily-card {
+  overflow: hidden;
+}
+
+.manager-note {
+  padding: 12px;
+  background: #e8f7f5;
+  border: 1px solid #bde5df;
+  color: #116c68;
+  border-radius: 8px;
+  margin-bottom: 12px;
+}
+
+.insert-row {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+.image-input {
+  display: none;
+}
+
+.image-preview,
+.image-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.image-preview img,
+.image-grid img {
+  width: 112px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+.daily-layout {
+  display: grid;
+  gap: 16px;
+}
+
+.daily-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(520px, 0.95fr);
+  gap: 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 18px;
+}
+
+.daily-content,
+.daily-todos {
+  min-width: 0;
+}
+
+.daily-section {
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fbfcfe;
+}
+
+.daily-section h5,
+.special-box h5 {
+  margin: 0 0 8px;
+  font-size: 14px;
+}
+
+.todo-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.status-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.status-select select {
+  min-height: 32px;
+  padding: 5px 28px 5px 9px;
+}
+
+.okr-builder {
+  display: grid;
+  gap: 14px;
+}
+
+.okr-objective {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fbfcfe;
+  padding: 14px;
+}
+
+.okr-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+}
+
+.okr-kr-list {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.okr-kr-card {
+  border: 1px solid #e6eaf0;
+  border-radius: 10px;
+  background: #fff;
+  padding: 12px;
+}
+
+.okr-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px;
+  gap: 10px;
+}
+
+.tactic-list {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.tactic-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: end;
+}
+
+.okr-toolbar {
+  margin-top: 10px;
+}
+
+.hint.bad {
+  color: var(--red);
+  font-weight: 700;
+}
+
+.okr-readonly {
+  display: grid;
+  gap: 14px;
+  margin: 10px 0;
+}
+
+.okr-objective-view {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  background: #fbfcfe;
+}
+
+.okr-objective-view h5 {
+  margin: 0 0 8px;
+  color: var(--orange-strong);
+}
+
+.okr-objective-text {
+  color: var(--ink) !important;
+  font-weight: 700;
+  margin-bottom: 12px !important;
+}
+
+.okr-kr-view-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.score-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.score-card {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  background: #fbfcfe;
+}
+
+.score-bars {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.score-bar {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) 28px;
+  gap: 8px;
+  align-items: center;
+}
+
+.score-bar span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.okr-kr-view {
+  border: 1px solid #e5eaf0;
+  border-radius: 10px;
+  padding: 12px;
+  background: #fff;
+}
+
+.okr-kr-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.okr-kr-title span {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fff0e3;
+  color: #a44810;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tactic-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.tactic-pills span {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #eef3ff;
+  color: var(--blue);
+  font-size: 12px;
+}
+
+.line-chart {
+  display: grid;
+  gap: 12px;
+}
+
+.chart-svg {
+  width: 100%;
+  height: 180px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    linear-gradient(#eef1f5 1px, transparent 1px) 0 0 / 100% 25%,
+    linear-gradient(90deg, #eef1f5 1px, transparent 1px) 0 0 / 20% 100%,
+    #fff;
+}
+
+.chart-legend {
+  display: grid;
+  gap: 8px;
+}
+
+.legend-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 10px;
+  background: #fbfcfe;
+}
+
+.legend-item span {
+  color: var(--muted);
+}
+
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 12px;
+}
+
+.timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 10px;
+}
+
+.timeline-dot {
+  width: 12px;
+  height: 12px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: var(--orange);
+  box-shadow: 0 0 0 4px #fff0e3;
+}
+
+.timeline-item.status-blocked .timeline-dot {
+  background: var(--red);
+  box-shadow: 0 0 0 4px #ffe8e8;
+}
+
+.timeline-item.status-done .timeline-dot {
+  background: var(--teal);
+  box-shadow: 0 0 0 4px #e4f7f4;
+}
+
+.timeline-item h4 {
+  margin: 0 0 5px;
+  font-size: 14px;
+}
+
+.timeline-item p {
+  margin: 4px 0;
+  color: var(--muted);
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  place-items: center;
+  padding: 20px;
+  background: rgba(20, 24, 32, 0.45);
+  z-index: 10;
+}
+
+.modal.open {
+  display: grid;
+}
+
+.modal-card {
+  width: min(720px, 100%);
+  max-height: 92vh;
+  overflow: auto;
+  background: #fff;
+  border-radius: 8px;
+  padding: 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.22);
+}
+
+.toast-stack {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 30;
+  display: grid;
+  gap: 10px;
+  width: min(360px, calc(100vw - 32px));
+}
+
+.toast {
+  border: 1px solid #cfe4df;
+  border-left: 4px solid var(--teal);
+  border-radius: 10px;
+  background: #f7fffd;
+  box-shadow: 0 16px 40px rgba(28, 38, 60, 0.14);
+  padding: 12px 14px;
+}
+
+.toast strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.toast p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.form-grid .full {
+  grid-column: 1 / -1;
+}
+
+.locked {
+  opacity: 0.52;
+  pointer-events: none;
+}
+
+.hidden-sensitive .sensitive,
+.hidden-sensitive [data-sensitive="true"] {
+  display: none;
+}
+
+@media (max-width: 980px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+  }
+
+  .nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .metric-grid,
+  .two-column,
+  .split-layout,
+  .card-grid,
+  .daily-card,
+  .okr-kr-view-list,
+  .score-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kanban {
+    grid-template-columns: repeat(5, 220px);
+  }
+
+  .mini-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .okr-head,
+  .okr-grid,
+  .tactic-row,
+  .daily-task-edit {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .main {
+    padding: 16px;
+  }
+
+  .topbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .metric-grid,
+  .form-grid,
+  .mini-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">三</div>
+        <div>
+          <h1>推广三组项目管理</h1>
+          <p>SEO & SEM 管理闭环</p>
+        </div>
+      </div>
+      <nav class="nav" aria-label="模块导航">
+        <button class="nav-item active" data-view="dashboard">总览</button>
+        <button class="nav-item" data-view="members">成员管理</button>
+        <button class="nav-item" data-view="scores">能力评分</button>
+        <button class="nav-item" data-view="goals">目标管理</button>
+        <button class="nav-item" data-view="tasks">任务进度</button>
+        <button class="nav-item" data-view="daily">日报</button>
+        <button class="nav-item" data-view="risks">风险规则</button>
+        <button class="nav-item" data-view="reviews">复盘中心</button>
+        <button class="nav-item" data-view="permissions">权限说明</button>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">把进展说清楚，把困难早点看见</p>
+          <h2 id="viewTitle">团队总览</h2>
+        </div>
+        <div class="top-actions">
+          <label class="field compact">
+            <span>当前角色</span>
+            <select id="roleSelect">
+              <option value="leader">组长 长风</option>
+              <option value="supervisor">主管/项目负责人</option>
+              <option value="member">正职组员</option>
+              <option value="trainee">管培生</option>
+              <option value="executive">上级只读</option>
+            </select>
+          </label>
+          <button class="ghost-btn" id="resetDemo">重置示例</button>
+        </div>
+      </header>
+
+      <section class="notice" id="roleNotice"></section>
+
+      <section class="view active" id="dashboard">
+        <div class="metric-grid">
+          <article class="metric"><span>推进完成度</span><strong id="metricTaskRate">0%</strong><small>看得见的任务进展</small></article>
+          <article class="metric"><span>需要关注</span><strong id="metricRisks">0</strong><small>可能需要有人搭把手</small></article>
+          <article class="metric"><span>今日同步</span><strong id="metricDaily">0</strong><small>已提交日报的成员</small></article>
+          <article class="metric"><span>稍后跟进</span><strong id="metricDelayed">0</strong><small>延期但仍在路上的事项</small></article>
+        </div>
+        <div class="two-column">
+          <section class="panel">
+            <div class="panel-head"><h3>推进概览</h3><button class="text-btn" data-jump="tasks">看看细节</button></div>
+            <div class="bar-list" id="dashboardBars"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>需要留意的事</h3><button class="text-btn" data-jump="risks">调整规则</button></div>
+            <div class="list" id="dashboardAlerts"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="members">
+        <div class="toolbar">
+          <button class="primary-btn" data-action="new-member" data-permission="editMembers">新增成员</button>
+          <span class="hint">长风为系统默认组长，不支持删除；其他示例成员可编辑或删除。</span>
+        </div>
+        <div class="card-grid" id="memberCards"></div>
+      </section>
+
+      <section class="view" id="scores">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>季度能力观察</h3>
+            <button class="primary-btn" data-action="new-score" data-permission="editReviews">记录评分</button>
+          </div>
+          <div class="toolbar">
+            <label class="field inline"><span>季度</span><select id="scoreQuarterFilter"></select></label>
+            <label class="field inline"><span>成员</span><select id="scoreMemberFilter"></select></label>
+          </div>
+          <div class="score-grid" id="scoreList"></div>
+        </div>
+      </section>
+
+      <section class="view" id="goals">
+        <div class="split-layout">
+          <section class="panel">
+            <div class="panel-head">
+              <h3>近期目标</h3>
+              <button class="primary-btn" data-action="new-goal" data-permission="submitGoals">写下目标</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>负责人</th>
+                    <th>周期</th>
+                    <th>业务</th>
+                    <th>维度</th>
+                    <th>目标值</th>
+                    <th>目标说明</th>
+                    <th>状态</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="goalRows"></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="panel">
+            <div class="panel-head">
+              <h3>目标调整</h3>
+              <button class="secondary-btn" data-action="new-change" data-permission="editGoals">记录变化</button>
+            </div>
+            <div class="list" id="changeList"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="tasks">
+        <div class="toolbar">
+          <button class="primary-btn" data-action="new-task" data-permission="createTasks">添加任务</button>
+          <label class="field inline">
+            <span>追踪周期</span>
+            <select id="taskPeriodFilter">
+              <option value="day">日任务</option>
+              <option value="week">周任务</option>
+              <option value="month">月任务</option>
+              <option value="all">全部</option>
+            </select>
+          </label>
+          <label class="field inline"><span>按人员筛选</span><select id="taskMemberFilter"></select></label>
+          <label class="field inline">
+            <span>按状态筛选</span>
+            <select id="taskStatusFilter">
+              <option value="all">全部状态</option>
+              <option value="未开始">未开始</option>
+              <option value="进行中">进行中</option>
+              <option value="阻塞">阻塞</option>
+              <option value="待确认">待确认</option>
+              <option value="已完成">已完成</option>
+            </select>
+          </label>
+        </div>
+        <div class="mini-metrics" id="taskStats"></div>
+        <div class="two-column">
+          <section class="panel">
+            <div class="panel-head"><h3>成员节奏</h3></div>
+            <div class="line-chart" id="memberProgressChart"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>时间安排</h3></div>
+            <div class="timeline" id="taskTimeline"></div>
+          </section>
+        </div>
+        <section class="panel task-panel">
+          <div class="panel-head"><h3>任务看板</h3></div>
+          <div class="kanban" id="taskBoard"></div>
+        </section>
+      </section>
+
+      <section class="view" id="daily">
+        <section class="panel">
+          <div class="panel-head">
+            <h3>每日同步</h3>
+            <button class="primary-btn" data-action="new-daily" data-permission="submitDaily">写今天的情况</button>
+          </div>
+          <div class="toolbar">
+            <label class="field inline">
+              <span>查询周期</span>
+              <select id="dailyPeriodType">
+                <option value="day">当天</option>
+                <option value="week">本周</option>
+                <option value="month">本月</option>
+                <option value="custom">自定义</option>
+              </select>
+            </label>
+            <label class="field inline"><span>开始日期</span><input id="dailyStartDate" type="date"></label>
+            <label class="field inline"><span>结束日期</span><input id="dailyEndDate" type="date"></label>
+            <label class="field inline"><span>人员</span><select id="dailyMemberFilter"></select></label>
+            <button class="secondary-btn" id="exportDaily">导出</button>
+          </div>
+          <div class="daily-layout" id="dailyList"></div>
+        </section>
+      </section>
+
+      <section class="view" id="risks">
+        <div class="split-layout">
+          <section class="panel">
+            <div class="panel-head"><h3>关注规则</h3><button class="primary-btn" data-action="new-risk" data-permission="editRiskRules">新增规则</button></div>
+            <div class="list" id="riskRules"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h3>需要跟进</h3></div>
+            <div class="list" id="alertList"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="view" id="reviews">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>阶段复盘</h3>
+            <button class="primary-btn" data-action="new-review" data-permission="submitReviews">写一版进展</button>
+          </div>
+          <div class="toolbar">
+            <label class="field inline"><span>月份</span><input id="reviewMonthFilter" type="month"></label>
+            <label class="field inline"><span>人员</span><select id="reviewMemberFilter"></select></label>
+          </div>
+          <div class="list" id="reviewList"></div>
+        </div>
+      </section>
+
+      <section class="view" id="permissions">
+        <div class="panel">
+          <div class="panel-head"><h3>你能看到什么</h3></div>
+          <p class="meta">这里只展示与你当前角色相关的范围，避免看到不该打扰你的信息。</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>角色</th><th>可登记</th><th>可查看</th><th>限制</th></tr></thead>
+              <tbody id="permissionRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <div class="modal" id="memberModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head"><h3>新增成员</h3><button class="icon-btn" data-close-modal>×</button></div>
+      <form id="memberForm" class="form-grid" novalidate>
+        <input type="hidden" name="id">
+        <label class="field required"><span>姓名</span><input name="name" required><small class="error"></small></label>
+        <label class="field required"><span>角色</span><select name="role" required><option>正职</option><option>管培生</option><option>主管</option></select><small class="error"></small></label>
+        <label class="field required"><span>业务方向</span><select name="business" required><option>国内 SEO</option><option>海外 SEO</option><option>国内 SEM</option><option>全组管理</option></select><small class="error"></small></label>
+        <label class="field required"><span>负责项目</span><input name="project" required><small class="error"></small></label>
+        <label class="field full required"><span>能力标签</span><input name="skills" placeholder="关键词策略、数据分析、账户优化" required><small class="error"></small></label>
+        <label class="field full sensitive"><span>培养重点/主管备注</span><textarea name="growth" rows="3"></textarea></label>
+        <button class="primary-btn" type="submit">保存成员</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="goalModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head"><h3>写下近期目标</h3><button class="icon-btn" data-close-modal>×</button></div>
+      <form id="goalForm" class="form-grid" novalidate>
+        <input type="hidden" name="id">
+        <label class="field required"><span>负责人</span><select name="memberId" id="goalMember" required></select><small class="error"></small></label>
+        <label class="field required"><span>目标周期</span><select name="periodType" required><option>周目标</option><option>月目标</option></select><small class="error"></small></label>
+        <label class="field required"><span>业务</span><select name="business" required><option>国内 SEO</option><option>海外 SEO</option><option>国内 SEM</option></select><small class="error"></small></label>
+        <label class="field required"><span>目标维度</span><select name="dimension" required><option>业务结果</option><option>过程动作</option><option>能力成长</option><option>项目交付</option><option>风险处理</option></select><small class="error"></small></label>
+        <label class="field required"><span>目标类型</span><select name="type" required><option>业务结果目标</option><option>过程动作目标</option><option>能力成长目标</option></select><small class="error"></small></label>
+        <label class="field required"><span>状态</span><select name="status" required><option>进行中</option><option>有风险</option><option>已完成</option></select><small class="error"></small></label>
+        <label class="field required"><span>怎么判断完成</span><input name="targetValue" placeholder="如 CPA≤150、完成 4 篇内容、排名进入前20" required><small class="error"></small></label>
+        <label class="field"><span>截止日期</span><input name="due" type="date"></label>
+        <label class="field full required"><span>想做到什么</span><textarea name="description" rows="3" required></textarea><small class="error"></small></label>
+        <label class="field full"><span>需要补充的背景</span><textarea name="extra" rows="2"></textarea></label>
+        <button class="primary-btn" type="submit">保存</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="scoreModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head"><h3>记录季度能力观察</h3><button class="icon-btn" data-close-modal>×</button></div>
+      <form id="scoreForm" class="form-grid" novalidate>
+        <input type="hidden" name="id">
+        <label class="field required"><span>季度</span><select name="quarter" id="scoreQuarter" required></select><small class="error"></small></label>
+        <label class="field required"><span>成员</span><select name="memberId" id="scoreMember" required></select><small class="error"></small></label>
+        <label class="field required"><span>专业能力</span><input name="professional" type="number" min="1" max="5" required><small class="error"></small></label>
+        <label class="field required"><span>数据分析</span><input name="analysis" type="number" min="1" max="5" required><small class="error"></small></label>
+        <label class="field required"><span>执行推进</span><input name="execution" type="number" min="1" max="5" required><small class="error"></small></label>
+        <label class="field required"><span>协作沟通</span><input name="collaboration" type="number" min="1" max="5" required><small class="error"></small></label>
+        <label class="field required"><span>复盘成长</span><input name="growthMindset" type="number" min="1" max="5" required><small class="error"></small></label>
+        <label class="field full"><span>看到的优势</span><textarea name="strength" rows="3"></textarea></label>
+        <label class="field full"><span>下一步支持</span><textarea name="support" rows="3"></textarea></label>
+        <button class="primary-btn" type="submit">保存</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="changeModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head"><h3>记录目标变化</h3><button class="icon-btn" data-close-modal>×</button></div>
+      <form id="changeForm" class="form-grid" novalidate>
+        <input type="hidden" name="id">
+        <label class="field required"><span>关联成员</span><select name="memberId" id="changeMember" required></select><small class="error"></small></label>
+        <label class="field required"><span>关联目标</span><select name="goalId" id="changeGoal" required></select><small class="error"></small></label>
+        <label class="field required"><span>生效时间</span><input name="date" type="date" required><small class="error"></small></label>
+        <label class="field full required"><span>原目标</span><textarea name="before" rows="2" required></textarea><small class="error"></small></label>
+        <label class="field full required"><span>新目标</span><textarea name="after" rows="2" required></textarea><small class="error"></small></label>
+        <label class="field full"><span>为什么需要调整</span><textarea name="reason" rows="3"></textarea></label>
+        <button class="primary-btn" type="submit">保存</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="taskModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head"><h3>添加一项任务</h3><button class="icon-btn" data-close-modal>×</button></div>
+      <form id="taskForm" class="form-grid" novalidate>
+        <input type="hidden" name="id">
+        <label class="field required"><span>任务名称</span><input name="title" required><small class="error"></small></label>
+        <label class="field required"><span>负责人</span><select name="memberId" id="taskMember" required></select><small class="error"></small></label>
+        <label class="field required"><span>业务</span><select name="business" required><option>国内 SEO</option><option>海外 SEO</option><option>国内 SEM</option></select><small class="error"></small></label>
+        <label class="field required"><span>优先级</span><select name="priority" required><option>高</option><option>中</option><option>低</option></select><small class="error"></small></label>
+        <label class="field required"><span>截止时间</span><input name="due" type="date" required><small class="error"></small></label>
+        <label class="field required"><span>状态</span><select name="status" required><option>未开始</option><option>进行中</option><option>阻塞</option><option>待确认</option><option>已完成</option></select><small class="error"></small></label>
+        <label class="field full"><span>补充说明</span><textarea name="description" rows="3"></textarea></label>
+        <button class="primary-btn" type="submit">保存</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="dailyModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head"><h3>写今天的情况</h3><button class="icon-btn" data-close-modal>×</button></div>
+      <form id="dailyForm" class="form-grid" novalidate>
+        <input type="hidden" name="id">
+        <label class="field required"><span>提交人</span><select name="memberId" id="dailyMember" required></select><small class="error"></small></label>
+        <label class="field required"><span>日期</span><input name="date" type="date" required><small class="error"></small></label>
+        <label class="field full required">
+          <span>昨天看到的数据</span>
+          <div class="insert-row">
+            <button class="secondary-btn" type="button" data-pick-image="yesterdayImages">添加图片</button>
+            <input class="image-input" type="file" accept="image/*" multiple data-image-input="yesterdayImages">
+          </div>
+          <textarea name="yesterdayData" rows="4" required></textarea>
+          <div class="image-preview" data-image-preview="yesterdayImages"></div>
+          <small class="error"></small>
+        </label>
+        <label class="field full required">
+          <span>今天准备推进</span>
+          <div class="daily-task-editor" id="dailyTaskEditor"></div>
+          <button class="secondary-btn" type="button" id="addDailyTask">新增任务</button>
+          <input type="hidden" name="todayTasks" required>
+          <small class="error"></small>
+        </label>
+        <label class="field full">
+          <span>需要大家知道的情况</span>
+          <div class="insert-row">
+            <button class="secondary-btn" type="button" data-pick-image="specialImages">添加图片</button>
+            <input class="image-input" type="file" accept="image/*" multiple data-image-input="specialImages">
+          </div>
+          <textarea name="specialSituation" rows="3"></textarea>
+          <div class="image-preview" data-image-preview="specialImages"></div>
+        </label>
+        <button class="primary-btn" type="submit">同步给团队</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="riskModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head"><h3>新增关注规则</h3><button class="icon-btn" data-close-modal>×</button></div>
+      <form id="riskForm" class="form-grid" novalidate>
+        <input type="hidden" name="id">
+        <label class="field required"><span>规则名称</span><input name="name" required><small class="error"></small></label>
+        <label class="field required"><span>适用业务</span><select name="business" required><option>国内 SEO</option><option>海外 SEO</option><option>国内 SEM</option><option>项目交付</option><option>人员状态</option></select><small class="error"></small></label>
+        <label class="field required"><span>告警等级</span><select name="level" required><option>黄色</option><option>橙色</option><option>红色</option></select><small class="error"></small></label>
+        <label class="field required"><span>状态</span><select name="enabled" required><option>启用</option><option>暂停</option></select><small class="error"></small></label>
+        <label class="field full required"><span>触发条件</span><textarea name="condition" rows="3" required></textarea><small class="error"></small></label>
+        <label class="field full"><span>处理要求</span><textarea name="action" rows="2"></textarea></label>
+        <button class="primary-btn" type="submit">保存规则</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="reviewModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head"><h3>写一版阶段进展</h3><button class="icon-btn" data-close-modal>×</button></div>
+      <form id="reviewForm" class="form-grid" novalidate>
+        <input type="hidden" name="id">
+        <label class="field required"><span>月份</span><input name="month" type="month" required><small class="error"></small></label>
+        <label class="field required"><span>成员</span><select name="memberId" id="reviewMember" required></select><small class="error"></small></label>
+        <div class="field full required">
+          <span>这阶段想推进的事</span>
+          <div class="okr-builder" id="okrBuilder"></div>
+          <div class="toolbar okr-toolbar">
+            <button class="secondary-btn" type="button" id="addObjective">新增 O</button>
+            <span class="hint" id="okrWeightHint">KR 权重合计需等于 100%</span>
+          </div>
+          <input type="hidden" name="okrJson" required>
+          <small class="error"></small>
+        </div>
+        <label class="field full"><span>自己的复盘和下一步</span><textarea name="selfSummary" rows="3"></textarea></label>
+        <label class="field sensitive"><span>反馈结论</span><select name="rating"><option value="">先不评价</option><option>A 超预期</option><option>B 达预期</option><option>C 低于预期</option><option>D 需要重点支持</option></select></label>
+        <label class="field sensitive"><span>评价人</span><input name="reviewer" placeholder="如：长风/主管姓名"></label>
+        <label class="field full sensitive"><span>具体反馈</span><textarea name="managerComment" rows="3"></textarea></label>
+        <label class="field full sensitive"><span>下一步支持</span><textarea name="growth" rows="3"></textarea></label>
+        <button class="primary-btn" type="submit">保存</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+const storageKey = "promotionTeamProjectManagementV4";
+const previousKeys = ["promotionTeamProjectManagement", "promotionTeamProjectManagementV2", "promotionTeamProjectManagementV3"];
+const todayIso = new Date().toISOString().slice(0, 10);
+const currentMonth = todayIso.slice(0, 7);
+const currentUserByRole = { leader: "m1", supervisor: "m2", member: "m4", trainee: "m5", executive: "m1" };
+const roleRank = { leader: 5, executive: 4, supervisor: 3, member: 2, trainee: 1 };
+
+const permissions = {
+  leader: { label: "长风视角：看全局，也看每个人是不是需要支持。", rank: 5, scope: "all", editMembers: true, submitGoals: true, editGoals: true, createTasks: true, editRiskRules: true, submitDaily: true, manageDaily: true, exportDaily: true, submitReviews: true, editReviews: true, viewSensitive: true, canConfirm: true },
+  executive: { label: "上级视角：看结果和关键变化，不打扰大家的日常细节。", rank: 4, scope: "summary", editMembers: false, submitGoals: false, editGoals: false, createTasks: false, editRiskRules: false, submitDaily: false, manageDaily: false, exportDaily: false, submitReviews: false, editReviews: false, viewSensitive: false, canConfirm: false },
+  supervisor: { label: "主管视角：看负责范围里的进展，也及时给到反馈和帮助。", rank: 3, scope: "owned", editMembers: false, submitGoals: true, editGoals: true, createTasks: true, editRiskRules: true, submitDaily: true, manageDaily: true, exportDaily: true, submitReviews: true, editReviews: true, viewSensitive: true, canConfirm: true },
+  member: { label: "组员视角：记录自己的目标、日报和阶段进展，让协作更省心。", rank: 2, scope: "self", editMembers: false, submitGoals: true, editGoals: false, createTasks: false, editRiskRules: false, submitDaily: true, manageDaily: false, exportDaily: true, submitReviews: true, editReviews: false, viewSensitive: false, canConfirm: false },
+  trainee: { label: "管培生视角：把学习、任务和遇到的问题讲清楚，方便带教及时跟上。", rank: 1, scope: "self", editMembers: false, submitGoals: true, editGoals: false, createTasks: false, editRiskRules: false, submitDaily: true, manageDaily: false, exportDaily: true, submitReviews: true, editReviews: false, viewSensitive: false, canConfirm: false }
+};
+
+const permissionMatrix = [
+  ["leader", "组长 长风", "全部数据、目标、任务、风险规则、日报管理、复盘评价", "全组所有维度", "无"],
+  ["executive", "上级只读", "不参与日常登记", "汇总看板、关键风险、月度结果", "不展示一对一沟通细节"],
+  ["supervisor", "主管/项目负责人", "负责项目、日报反馈、目标调整、阶段反馈、任务确认", "负责范围内人员和项目", "看该看的范围，减少无关信息打扰"],
+  ["member", "正职组员", "自己的周/月目标、日报、阶段进展、任务进度", "自己数据、参与项目公开信息", "个人反馈只在必要范围内可见"],
+  ["trainee", "管培生", "自己的目标、日报、学习任务、阶段进展", "自己任务和成长反馈", "带教反馈会由主管补充"]
+];
+
+const seedData = {
+  members: [
+    { id: "m1", name: "长风", role: "组长", business: "全组管理", project: "推广三组统筹", skills: "目标拆解、复盘管理、跨部门协作", growth: "关注团队负荷、主管培养和业务风险提前量。", protected: true },
+    { id: "m2", name: "林川", role: "主管", business: "国内 SEO", project: "官网 SEO 增长", skills: "站内优化、关键词策略、技术排查", growth: "强化异常复盘和新人带教节奏。", protected: false },
+    { id: "m3", name: "乔安", role: "正职", business: "海外 SEO", project: "英文产品站", skills: "内容策略、外链、英文页面优化", growth: "提升数据归因和专题页转化意识。", protected: false },
+    { id: "m4", name: "许知", role: "正职", business: "国内 SEM", project: "百度账户投放", skills: "账户结构、关键词出价、落地页测试", growth: "建立预算节奏与 CPA 波动预案。", protected: false },
+    { id: "m5", name: "阿念", role: "管培生", business: "国内 SEO", project: "内容更新协作", skills: "内容整理、基础数据记录", growth: "本月重点学习关键词分组和日报数据表达。", protected: false }
+  ],
+  goals: [
+    { id: "g1", memberId: "m2", periodType: "月目标", business: "国内 SEO", dimension: "业务结果", type: "业务结果目标", targetValue: "自然流量环比 +12%", due: "2026-05-31", description: "核心页面自然流量环比提升 12%，完成 3 个技术问题闭环。", extra: "", status: "进行中" },
+    { id: "g2", memberId: "m4", periodType: "月目标", business: "国内 SEM", dimension: "业务结果", type: "业务结果目标", targetValue: "CPA <= 150", due: "2026-05-31", description: "本月 CPA 控制在 150 元以内，完成 2 组落地页 A/B 测试。", extra: "", status: "有风险" },
+    { id: "g3", memberId: "m5", periodType: "周目标", business: "国内 SEO", dimension: "能力成长", type: "能力成长目标", targetValue: "完成 2 次关键词整理", due: "2026-05-24", description: "独立完成关键词数据整理，并输出一版页面优化建议。", extra: "", status: "进行中" }
+  ],
+  tasks: [
+    { id: "t1", title: "官网核心词排名复盘", memberId: "m2", business: "国内 SEO", priority: "高", due: "2026-05-22", status: "进行中", description: "对核心词下降页面做排名、收录、竞品、内容差异分析。", notes: ["公开备注：已完成 20 个核心词初筛。"], pending: false },
+    { id: "t2", title: "百度账户 CPA 异常排查", memberId: "m4", business: "国内 SEM", priority: "高", due: "2026-05-20", status: "阻塞", description: "排查消费集中、低转化词、落地页加载和表单转化链路。", notes: ["主管备注：需给出是否暂停高消耗词的建议。"], pending: true },
+    { id: "t3", title: "关键词分组练习", memberId: "m5", business: "国内 SEO", priority: "中", due: "2026-05-23", status: "未开始", description: "基于 100 个词完成意图分组、页面匹配和优先级判断。", notes: [], pending: false }
+  ],
+  dailyReports: [
+    {
+      id: "d1",
+      memberId: "m4",
+      date: todayIso,
+      yesterdayData: "昨日消耗 3200 元，CPA 158，CTR 较前日提升 6%。",
+      yesterdayImages: [],
+      specialSituation: "落地页加载速度仍偏慢，需要设计和前端协助。",
+      specialImages: [],
+      managerRemark: "今日任务里排查项偏多，建议先处理高消耗低转化词，再做落地页测试。",
+      tasks: [
+        { id: "dt1", text: "排查高消耗低转化词", status: "open", remark: "", delayDate: "" },
+        { id: "dt2", text: "补充落地页加载测试", status: "delayed", remark: "等待前端提供测速结果。", delayDate: "2026-05-22" },
+        { id: "dt3", text: "暂停 3 个异常单元", status: "done", remark: "", delayDate: "" }
+      ]
+    }
+  ],
+  riskRules: [
+    { id: "rr1", name: "CPA 高于目标", business: "国内 SEM", level: "橙色", enabled: "启用", condition: "CPA 高于当前目标值 20%，且连续 3 天未回落。", action: "主管必须填写原因、预算处理和下一步优化动作。" },
+    { id: "rr2", name: "核心词排名连续下降", business: "国内 SEO", level: "黄色", enabled: "启用", condition: "核心关键词连续 2 周下降，或重点页面排名跌出前 20。", action: "负责人补充页面、竞品、收录和技术排查结论。" }
+  ],
+  alerts: [
+    { id: "a1", title: "百度账户 CPA 高于目标", level: "橙色", ownerId: "m4", status: "待确认", detail: "CPA 较目标高 18%-22%，接近自定义规则触发线。" },
+    { id: "a2", title: "SEM 异常排查任务阻塞", level: "红色", ownerId: "m4", status: "处理中", detail: "任务临近截止仍为阻塞，需要主管确认处理动作。" }
+  ],
+  changes: [
+    { id: "c1", memberId: "m4", goalId: "g2", date: "2026-05-16", before: "CPA <= 120 元", after: "CPA <= 150 元", reason: "投放策略转向高客单价关键词，同步调整风险阈值。" }
+  ],
+  reviews: [
+    {
+      id: "v1",
+      month: currentMonth,
+      memberId: "m4",
+      okrJson: JSON.stringify([{ id: "o1", text: "提升 SEM 投放效率", krs: [{ id: "kr1", text: "CPA 控制在 150 内", weight: 60, tactics: [{ id: "ta1", text: "压缩低转化词" }] }, { id: "kr2", text: "完成 2 组落地页测试", weight: 40, tactics: [{ id: "ta2", text: "测试首屏表单样式" }] }] }]),
+      selfSummary: "下月继续压缩低转化词，补充落地页首屏测试。",
+      rating: "B 达预期",
+      reviewer: "长风",
+      managerComment: "目标方向正确，但任务排序需要更聚焦。",
+      growth: "加强预算节奏判断，日报任务不超过 3 个优先项。"
+    }
+  ]
+  ,
+  scores: [
+    { id: "s1", quarter: currentQuarter(), memberId: "m4", professional: 4, analysis: 4, execution: 3, collaboration: 4, growthMindset: 4, strength: "投放账户基础扎实，能主动发现消耗异常。", support: "下季度重点支持任务优先级判断和落地页测试节奏。" }
+  ]
+};
+
+let state = loadState();
+let currentRole = "leader";
+let dailyImageDraft = { yesterdayImages: [], specialImages: [] };
+let dailyTaskDraft = [];
+let okrDraft = [];
+
+function loadState() {
+  const raw = localStorage.getItem(storageKey);
+  if (!raw) return structuredClone(seedData);
+  try {
+    return migrateState(JSON.parse(raw));
+  } catch {
+    return structuredClone(seedData);
+  }
+}
+
+function migrateState(data) {
+  const next = { ...structuredClone(seedData), ...data };
+  next.members = (next.members || []).map((member) => ({ ...member, protected: member.id === "m1" || member.name === "长风" }));
+  next.goals = (next.goals || []).map((goal) => ({ periodType: "月目标", dimension: goal.type || "业务结果", targetValue: "", due: "", extra: "", ...goal }));
+  next.dailyReports = (next.dailyReports || []).map((report) => ({
+    id: report.id,
+    memberId: report.memberId,
+    date: report.date,
+    yesterdayData: report.yesterdayData || report.data || "",
+    yesterdayImages: report.yesterdayImages || [],
+    specialSituation: report.specialSituation || report.issues || "",
+    specialImages: report.specialImages || [],
+    managerRemark: report.managerRemark || "",
+    tasks: report.tasks || (report.todos || []).map((text) => ({ id: uid("dt"), text, status: "open", remark: "", delayDate: "" }))
+  }));
+  next.reviews = (next.reviews || []).map((review) => ({ ...review, month: review.month || currentMonth, okrJson: review.okrJson || legacyOkrJson(review) }));
+  next.scores = next.scores || [];
+  previousKeys.forEach((key) => localStorage.removeItem(key));
+  return next;
+}
+
+function legacyOkrJson(review) {
+  const text = review.okrProgress || review.summary || "请填写目标 O";
+  return JSON.stringify([{ id: uid("o"), text, krs: [{ id: uid("kr"), text: "请填写 KR", weight: 100, tactics: [{ id: uid("ta"), text: "请填写打法" }] }] }]);
+}
+
+function saveState() {
+  localStorage.setItem(storageKey, JSON.stringify(state));
+}
+
+function uid(prefix) {
+  return `${prefix}${Date.now()}${Math.floor(Math.random() * 1000)}`;
+}
+
+function roleCan(permission) {
+  return Boolean(permissions[currentRole][permission]);
+}
+
+function currentUserId() {
+  return currentUserByRole[currentRole];
+}
+
+function memberName(id) {
+  return state.members.find((member) => member.id === id)?.name || "未分配";
+}
+
+function goalName(id) {
+  const goal = state.goals.find((item) => item.id === id);
+  return goal ? `${memberName(goal.memberId)} · ${goal.targetValue || goal.description.slice(0, 24)}` : "未关联目标";
+}
+
+function isLimitedScopeItem(memberId) {
+  if (!memberId) return false;
+  if (permissions[currentRole].scope === "all") return false;
+  if (permissions[currentRole].scope === "owned") return !["m2", "m4", "m5"].includes(memberId);
+  if (permissions[currentRole].scope === "self") return memberId !== currentUserId();
+  return false;
+}
+
+function visibleMembers() {
+  if (permissions[currentRole].scope === "all") return state.members;
+  if (permissions[currentRole].scope === "owned") return state.members.filter((member) => ["m2", "m4", "m5"].includes(member.id));
+  if (permissions[currentRole].scope === "self") return state.members.filter((member) => member.id === currentUserId());
+  return state.members.filter((member) => member.role !== "管培生");
+}
+
+function visibleItems(items, field = "memberId") {
+  if (permissions[currentRole].scope === "summary") return items;
+  return items.filter((item) => !isLimitedScopeItem(item[field]));
+}
+
+function init() {
+  bindNavigation();
+  bindModals();
+  bindActions();
+  bindForms();
+  bindFilters();
+  document.getElementById("roleSelect").addEventListener("change", (event) => {
+    currentRole = event.target.value;
+    render();
+  });
+  document.getElementById("resetDemo").addEventListener("click", () => {
+    state = structuredClone(seedData);
+    saveState();
+    render();
+  });
+  saveState();
+  render();
+}
+
+function bindNavigation() {
+  document.querySelectorAll(".nav-item").forEach((button) => button.addEventListener("click", () => showView(button.dataset.view)));
+  document.querySelectorAll("[data-jump]").forEach((button) => button.addEventListener("click", () => showView(button.dataset.jump)));
+}
+
+function showView(id) {
+  document.querySelectorAll(".nav-item").forEach((item) => item.classList.toggle("active", item.dataset.view === id));
+  document.querySelectorAll(".view").forEach((view) => view.classList.toggle("active", view.id === id));
+  const titles = { dashboard: "团队总览", members: "成员管理", scores: "能力评分", goals: "目标管理", tasks: "任务进度情况", daily: "日报", risks: "风险规则与告警", reviews: "复盘中心", permissions: "权限说明" };
+  document.getElementById("viewTitle").textContent = titles[id];
+}
+
+function bindModals() {
+  document.querySelectorAll("[data-close-modal]").forEach((button) => button.addEventListener("click", () => closeModal(button.closest(".modal"))));
+  document.querySelectorAll(".modal").forEach((modal) => modal.addEventListener("click", (event) => {
+    if (event.target === modal) closeModal(modal);
+  }));
+}
+
+function closeModal(modal) {
+  modal.classList.remove("open");
+  modal.querySelector("form")?.reset();
+  clearFormErrors(modal.querySelector("form"));
+}
+
+function openModal(id, title) {
+  const modal = document.getElementById(id);
+  if (title) modal.querySelector(".modal-head h3").textContent = title;
+  clearFormErrors(modal.querySelector("form"));
+  modal.classList.add("open");
+}
+
+function bindActions() {
+  document.addEventListener("click", (event) => {
+    const actionEl = event.target.closest("[data-action]");
+    if (actionEl) return handleAction(actionEl.dataset.action, actionEl.dataset.id);
+    const dailyTaskEl = event.target.closest("[data-daily-task]");
+    if (dailyTaskEl) return handleDailyTaskAction(dailyTaskEl.dataset.dailyTask, dailyTaskEl.dataset.reportId, dailyTaskEl.dataset.taskId);
+    const remarkEl = event.target.closest("[data-manager-remark]");
+    if (remarkEl) return handleManagerRemark(remarkEl.dataset.managerRemark);
+    const pickEl = event.target.closest("[data-pick-image]");
+    if (pickEl) return document.querySelector(`[data-image-input="${pickEl.dataset.pickImage}"]`)?.click();
+    const okrEl = event.target.closest("[data-okr-action]");
+    if (okrEl) return handleOkrAction(okrEl.dataset.okrAction, okrEl.dataset.oId, okrEl.dataset.krId, okrEl.dataset.tacticId);
+  });
+}
+
+function handleAction(action, id) {
+  const permissionMap = {
+    "new-member": "editMembers", "edit-member": "editMembers", "delete-member": "editMembers",
+    "new-score": "editReviews", "edit-score": "editReviews", "delete-score": "editReviews",
+    "new-goal": "submitGoals", "edit-goal": "submitGoals", "delete-goal": "editGoals",
+    "new-change": "editGoals", "new-task": "createTasks", "edit-task": "createTasks",
+    "new-daily": "submitDaily", "new-risk": "editRiskRules",
+    "new-review": "submitReviews", "edit-review": "submitReviews", "delete-review": "editReviews"
+  };
+  const permission = permissionMap[action];
+  if (permission && !roleCan(permission)) return alert("这个入口暂时不在你的可操作范围里。");
+  const handlers = {
+    "new-member": () => fillAndOpenForm("memberForm", {}, "memberModal", "新增成员"),
+    "edit-member": () => fillAndOpenForm("memberForm", findById(state.members, id), "memberModal", "编辑成员"),
+    "delete-member": () => deleteMember(id),
+    "new-score": () => fillAndOpenForm("scoreForm", { quarter: currentQuarter() }, "scoreModal", "记录季度能力观察"),
+    "edit-score": () => fillAndOpenForm("scoreForm", findById(state.scores, id), "scoreModal", "编辑能力观察"),
+    "delete-score": () => deleteItem("scores", id),
+    "new-goal": () => fillAndOpenForm("goalForm", {}, "goalModal", "填写目标"),
+    "edit-goal": () => fillAndOpenForm("goalForm", findById(state.goals, id), "goalModal", "编辑目标"),
+    "delete-goal": () => deleteItem("goals", id),
+    "new-change": () => fillAndOpenForm("changeForm", { date: todayIso }, "changeModal", "登记目标更新"),
+    "new-task": () => fillAndOpenForm("taskForm", {}, "taskModal", "新增任务"),
+    "edit-task": () => fillAndOpenForm("taskForm", findById(state.tasks, id), "taskModal", "编辑任务"),
+    "new-daily": () => openDailyForm(),
+    "new-risk": () => fillAndOpenForm("riskForm", {}, "riskModal", "新增风险规则"),
+    "new-review": () => fillAndOpenForm("reviewForm", { month: currentMonth, okrJson: JSON.stringify([newObjective()]) }, "reviewModal", "填写OKR进度"),
+    "edit-review": () => fillAndOpenForm("reviewForm", findById(state.reviews, id), "reviewModal", "编辑OKR进度"),
+    "delete-review": () => deleteItem("reviews", id)
+  };
+  handlers[action]?.();
+}
+
+function openDailyForm() {
+  const memberId = currentUserId();
+  const date = document.getElementById("dailyStartDate").value || todayIso;
+  const blocker = unresolvedPreviousDaily(memberId, date);
+  if (blocker && !confirm(`${blocker.date} 还有几项事情没收尾。先回头看一眼会更稳，仍然继续写今天的吗？`)) {
+    return;
+  }
+  const carried = delayedTasksFor(memberId, date);
+  dailyImageDraft = { yesterdayImages: [], specialImages: [] };
+  dailyTaskDraft = carried.map((task) => ({ id: uid("draft"), text: task.text, deadline: date }));
+  if (!dailyTaskDraft.length) dailyTaskDraft.push({ id: uid("draft"), text: "", deadline: date });
+  fillAndOpenForm("dailyForm", { memberId, date }, "dailyModal", "新增日报");
+  renderDailyTaskEditor();
+  renderImagePreviews();
+}
+
+function fillAndOpenForm(formId, data, modalId, title) {
+  renderSelects();
+  const form = document.getElementById(formId);
+  form.reset();
+  Object.entries(data || {}).forEach(([key, value]) => {
+    const field = form.elements[key];
+    if (field) field.value = value;
+  });
+  if (formId === "reviewForm") {
+    okrDraft = parseOkr(data.okrJson);
+    renderOkrBuilder();
+  }
+  openModal(modalId, title);
+  if (formId === "changeForm") renderChangeGoalOptions();
+}
+
+function findById(list, id) {
+  return list.find((item) => item.id === id) || {};
+}
+
+function deleteMember(id) {
+  const member = findById(state.members, id);
+  if (member.protected) return alert("长风是默认组长，需要保留在系统里。");
+  if (!confirm(`确认删除成员「${member.name}」？相关任务、目标、日报和复盘也会一并删除。`)) return;
+  state.members = state.members.filter((item) => item.id !== id);
+  state.goals = state.goals.filter((item) => item.memberId !== id);
+  state.tasks = state.tasks.filter((item) => item.memberId !== id);
+  state.dailyReports = state.dailyReports.filter((item) => item.memberId !== id);
+  state.reviews = state.reviews.filter((item) => item.memberId !== id);
+  state.alerts = state.alerts.filter((item) => item.ownerId !== id);
+  state.changes = state.changes.filter((item) => item.memberId !== id);
+  saveState();
+  render();
+}
+
+function deleteItem(collection, id) {
+  if (!confirm("确认删除这条记录？")) return;
+  state[collection] = state[collection].filter((item) => item.id !== id);
+  if (collection === "goals") state.changes = state.changes.filter((item) => item.goalId !== id);
+  saveState();
+  render();
+}
+
+function bindFilters() {
+  ["taskMemberFilter", "taskStatusFilter", "taskPeriodFilter", "dailyPeriodType", "dailyStartDate", "dailyEndDate", "dailyMemberFilter", "reviewMonthFilter", "reviewMemberFilter", "scoreQuarterFilter", "scoreMemberFilter"].forEach((id) => document.getElementById(id)?.addEventListener("change", () => {
+    if (id === "dailyPeriodType") syncDailyPeriodInputs();
+    render();
+  }));
+  document.getElementById("changeMember").addEventListener("change", renderChangeGoalOptions);
+  document.getElementById("exportDaily").addEventListener("click", exportDailyByDate);
+  document.querySelectorAll("[data-image-input]").forEach((input) => input.addEventListener("change", handleImageInput));
+  document.getElementById("dailyModal").addEventListener("paste", handlePasteImage);
+  document.getElementById("addDailyTask").addEventListener("click", () => {
+    dailyTaskDraft.push({ id: uid("draft"), text: "", deadline: document.querySelector("#dailyForm input[name='date']").value || todayIso });
+    renderDailyTaskEditor();
+  });
+  document.getElementById("addObjective").addEventListener("click", () => {
+    okrDraft.push(newObjective());
+    renderOkrBuilder();
+  });
+}
+
+function bindForms() {
+  bindEntityForm("memberForm", "members", "m");
+  bindEntityForm("scoreForm", "scores", "s");
+  bindEntityForm("goalForm", "goals", "g", normalizeScopedMember);
+  bindEntityForm("taskForm", "tasks", "t", (data) => ({ ...data, notes: findById(state.tasks, data.id).notes || [], pending: data.status === "待确认" }));
+  bindEntityForm("riskForm", "riskRules", "rr");
+  bindEntityForm("changeForm", "changes", "c");
+  bindEntityForm("reviewForm", "reviews", "v", normalizeReview);
+
+  document.getElementById("dailyForm").addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!roleCan("submitDaily")) return alert("这个视角暂时不用填写日报。");
+    if (!validateForm(event.target)) return;
+    if (!syncDailyTaskDraftFromDom()) return;
+    const data = Object.fromEntries(new FormData(event.target));
+    if (isLimitedScopeItem(data.memberId)) return alert("先写自己范围内的内容就好。");
+    const existing = state.dailyReports.find((item) => item.memberId === data.memberId && item.date === data.date);
+    const oldTasks = existing?.tasks || [];
+    const payload = {
+      id: existing?.id || uid("d"),
+      memberId: data.memberId,
+      date: data.date,
+      yesterdayData: data.yesterdayData,
+      yesterdayImages: dailyImageDraft.yesterdayImages.length ? dailyImageDraft.yesterdayImages : existing?.yesterdayImages || [],
+      specialSituation: data.specialSituation || "",
+      specialImages: dailyImageDraft.specialImages.length ? dailyImageDraft.specialImages : existing?.specialImages || [],
+      managerRemark: existing?.managerRemark || "",
+      tasks: dailyTaskDraft.map((draft) => oldTasks.find((task) => task.text === draft.text) || { id: uid("dt"), text: draft.text, status: "open", remark: "", delayDate: draft.deadline || data.date })
+    };
+    if (existing) Object.assign(existing, payload);
+    else state.dailyReports.unshift(payload);
+    saveAndClose(event.target);
+  });
+}
+
+function bindEntityForm(formId, collection, prefix, normalize = (data) => data) {
+  document.getElementById(formId).addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!validateForm(event.target)) return;
+    const raw = { ...Object.fromEntries(new FormData(event.target)), id: event.target.elements.id.value || uid(prefix) };
+    const payload = normalize(raw);
+    if (!payload) return;
+    if (collection === "members" && findById(state.members, payload.id).protected) payload.protected = true;
+    const index = state[collection].findIndex((item) => item.id === payload.id);
+    if (index >= 0) state[collection][index] = { ...state[collection][index], ...payload };
+    else state[collection].push(payload);
+    saveAndClose(event.target);
+  });
+}
+
+function normalizeScopedMember(data) {
+  if (!roleCan("editGoals") && isLimitedScopeItem(data.memberId)) data.memberId = currentUserId();
+  return data;
+}
+
+function normalizeReview(data) {
+  if (!validateOkrDraft()) return null;
+  data.okrJson = JSON.stringify(okrDraft);
+  if (!roleCan("editReviews")) {
+    const existing = findById(state.reviews, data.id);
+    return { ...existing, ...data, rating: existing.rating || "", reviewer: existing.reviewer || "", managerComment: existing.managerComment || "", growth: existing.growth || "" };
+  }
+  return data;
+}
+
+function validateForm(form) {
+  clearFormErrors(form);
+  const invalid = [...form.querySelectorAll("[required]")].filter((field) => !String(field.value || "").trim());
+  invalid.forEach((field) => {
+    field.classList.add("invalid");
+    const error = field.closest(".field")?.querySelector(".error");
+    if (error) error.textContent = "此项必填";
+  });
+  if (invalid.length) {
+    invalid[0].focus();
+    return false;
+  }
+  return true;
+}
+
+function clearFormErrors(form) {
+  if (!form) return;
+  form.querySelectorAll(".invalid").forEach((field) => field.classList.remove("invalid"));
+  form.querySelectorAll(".error").forEach((error) => { error.textContent = ""; });
+}
+
+function saveAndClose(form) {
+  saveState();
+  closeModal(form.closest(".modal"));
+  render();
+  showCareToast(successMessageForForm(form.id));
+}
+
+function successMessageForForm(formId) {
+  return {
+    memberForm: "成员信息已保存",
+    goalForm: "目标已保存",
+    taskForm: "任务已保存",
+    riskForm: "关注规则已保存",
+    changeForm: "目标变化已记录",
+    reviewForm: "阶段进展已保存",
+    dailyForm: "日报已同步"
+  }[formId] || "已保存";
+}
+
+function chinaHour() {
+  const parts = new Intl.DateTimeFormat("zh-CN", { timeZone: "Asia/Shanghai", hour: "2-digit", hour12: false }).formatToParts(new Date());
+  return Number(parts.find((part) => part.type === "hour")?.value || "0");
+}
+
+function careLine(context = "") {
+  if (chinaHour() >= 20) return "忙碌工作的时候，也请照顾好自己。今天已经很晚了，能收尾的就慢慢收尾。";
+  if (context.includes("日报")) return "新的一天也继续加油，遇到卡点早点说出来，大家一起往前推。";
+  if (context.includes("目标")) return "目标写清楚了，后面协作会轻松很多。";
+  if (context.includes("任务")) return "任务有了落点，推进起来就不容易散。";
+  if (context.includes("阶段")) return "把进展留下来，也是给下一阶段的自己减负。";
+  return "已经记下来了，慢慢把事情往前推就好。";
+}
+
+function showCareToast(title) {
+  const stack = document.getElementById("toastStack");
+  if (!stack) return;
+  const toast = document.createElement("div");
+  toast.className = "toast";
+  toast.innerHTML = `<strong>${title}</strong><p>${careLine(title)}</p>`;
+  stack.appendChild(toast);
+  setTimeout(() => {
+    toast.style.opacity = "0";
+    toast.style.transform = "translateY(8px)";
+    setTimeout(() => toast.remove(), 220);
+  }, 4200);
+}
+
+function render() {
+  document.body.classList.toggle("hidden-sensitive", !roleCan("viewSensitive"));
+  document.getElementById("roleNotice").textContent = permissions[currentRole].label;
+  updatePermissionControls();
+  renderSelects();
+  setDefaultDates();
+  renderDashboard();
+  renderMembers();
+  renderScores();
+  renderGoals();
+  renderTasks();
+  renderDaily();
+  renderRisks();
+  renderReviews();
+  renderPermissions();
+}
+
+function updatePermissionControls() {
+  document.querySelectorAll("[data-permission]").forEach((element) => {
+    element.classList.toggle("locked", !roleCan(element.dataset.permission));
+    element.title = roleCan(element.dataset.permission) ? "" : "这个视角暂时不用操作这里";
+  });
+}
+
+function renderSelects() {
+  const memberOptions = visibleMembers().map((member) => `<option value="${member.id}">${member.name} - ${member.role}</option>`).join("");
+  ["dailyMember", "goalMember", "taskMember", "reviewMember", "changeMember", "scoreMember"].forEach((id) => {
+    const select = document.getElementById(id);
+    if (select) select.innerHTML = memberOptions;
+  });
+  renderFilterSelect("taskMemberFilter", "全部人员");
+  renderFilterSelect("dailyMemberFilter", permissions[currentRole].scope === "self" ? "仅本人" : "全部人员");
+  renderFilterSelect("reviewMemberFilter", "全部人员");
+  renderFilterSelect("scoreMemberFilter", "全部人员");
+  renderQuarterSelect("scoreQuarter");
+  renderQuarterSelect("scoreQuarterFilter", true);
+  renderChangeGoalOptions();
+}
+
+function renderQuarterSelect(id, includeAll = false) {
+  const select = document.getElementById(id);
+  if (!select) return;
+  const current = select.value || currentQuarter();
+  const quarters = quarterOptions();
+  select.innerHTML = `${includeAll ? '<option value="all">全部季度</option>' : ""}${quarters.map((q) => `<option value="${q}">${q}</option>`).join("")}`;
+  select.value = [...select.options].some((option) => option.value === current) ? current : currentQuarter();
+}
+
+function renderFilterSelect(id, firstLabel) {
+  const select = document.getElementById(id);
+  if (!select) return;
+  const current = select.value || "all";
+  select.innerHTML = [`<option value="all">${firstLabel}</option>`].concat(visibleMembers().map((member) => `<option value="${member.id}">${member.name}</option>`)).join("");
+  select.value = [...select.options].some((option) => option.value === current) ? current : "all";
+  if (permissions[currentRole].scope === "self" && id.includes("MemberFilter")) select.value = currentUserId();
+}
+
+function renderChangeGoalOptions() {
+  const memberId = document.getElementById("changeMember")?.value;
+  const select = document.getElementById("changeGoal");
+  if (!select) return;
+  select.innerHTML = state.goals.filter((goal) => !memberId || goal.memberId === memberId).map((goal) => `<option value="${goal.id}">${goal.periodType} · ${goal.targetValue || goal.description.slice(0, 36)}</option>`).join("");
+}
+
+function setDefaultDates() {
+  const dailyDate = document.querySelector("#dailyForm input[name='date']");
+  if (dailyDate && !dailyDate.value) dailyDate.value = todayIso;
+  const start = document.getElementById("dailyStartDate");
+  const end = document.getElementById("dailyEndDate");
+  if (start && !start.value) start.value = todayIso;
+  if (end && !end.value) end.value = todayIso;
+  const reviewMonth = document.getElementById("reviewMonthFilter");
+  if (reviewMonth && !reviewMonth.value) reviewMonth.value = currentMonth;
+}
+
+function renderDashboard() {
+  const tasks = visibleItems(state.tasks);
+  const done = tasks.filter((task) => task.status === "已完成").length;
+  document.getElementById("metricTaskRate").textContent = `${tasks.length ? Math.round((done / tasks.length) * 100) : 0}%`;
+  document.getElementById("metricRisks").textContent = visibleItems(state.alerts, "ownerId").filter((alert) => alert.status !== "已处理").length;
+  document.getElementById("metricDaily").textContent = new Set(visibleItems(state.dailyReports).filter((item) => item.date === todayIso).map((item) => item.memberId)).size;
+  document.getElementById("metricDelayed").textContent = visibleItems(state.dailyReports).reduce((sum, report) => sum + report.tasks.filter((task) => task.status === "delayed").length, 0);
+  document.getElementById("dashboardBars").innerHTML = renderTaskBars(tasks);
+  document.getElementById("dashboardAlerts").innerHTML = visibleItems(state.alerts, "ownerId").map(renderAlert).join("") || empty("今天暂时没有需要特别留意的事");
+}
+
+function renderTaskBars(tasks) {
+  return ["未开始", "进行中", "阻塞", "待确认", "已完成"].map((status) => {
+    const count = tasks.filter((task) => task.status === status).length;
+    const percent = tasks.length ? Math.round((count / tasks.length) * 100) : 0;
+    return `<div class="bar-item"><div><strong>${status}</strong><span>${count} 项</span></div><div class="bar-track"><span style="width:${percent}%"></span></div></div>`;
+  }).join("");
+}
+
+function renderMembers() {
+  document.getElementById("memberCards").innerHTML = visibleMembers().map((member) => `
+    <article class="member-card">
+      <div class="card-head">
+        <div><h4>${member.name}</h4><p class="meta">${member.role} · ${member.business}</p></div>
+        <div class="row-actions">
+          <button class="small-btn" data-action="edit-member" data-id="${member.id}">编辑</button>
+          ${member.protected ? "" : `<button class="danger-btn" data-action="delete-member" data-id="${member.id}">删除</button>`}
+        </div>
+      </div>
+      <p>${member.project}</p>
+      <div class="tag-row">${member.skills.split("、").map((skill) => `<span class="tag">${skill}</span>`).join("")}</div>
+      <p class="sensitive"><strong>培养重点：</strong>${member.growth || "暂未填写"}</p>
+    </article>
+  `).join("") || empty("还没有成员信息");
+}
+
+function renderScores() {
+  const quarter = document.getElementById("scoreQuarterFilter")?.value || currentQuarter();
+  const memberFilter = document.getElementById("scoreMemberFilter")?.value || "all";
+  let scores = visibleItems(state.scores);
+  if (quarter !== "all") scores = scores.filter((score) => score.quarter === quarter);
+  if (memberFilter !== "all") scores = scores.filter((score) => score.memberId === memberFilter);
+  document.getElementById("scoreList").innerHTML = scores.map((score) => {
+    const avg = scoreAverage(score);
+    return `
+      <article class="score-card">
+        <div class="card-head">
+          <div><h4>${memberName(score.memberId)} · ${score.quarter}</h4><p class="meta">综合观察 ${avg.toFixed(1)} / 5</p></div>
+          <div class="row-actions"><button class="small-btn" data-action="edit-score" data-id="${score.id}">编辑</button><button class="danger-btn" data-action="delete-score" data-id="${score.id}">删除</button></div>
+        </div>
+        <div class="score-bars">
+          ${scoreBar("专业能力", score.professional)}
+          ${scoreBar("数据分析", score.analysis)}
+          ${scoreBar("执行推进", score.execution)}
+          ${scoreBar("协作沟通", score.collaboration)}
+          ${scoreBar("复盘成长", score.growthMindset)}
+        </div>
+        <p><strong>看到的优势：</strong>${score.strength || "还可以继续观察"}</p>
+        <p><strong>下一步支持：</strong>${score.support || "暂未填写"}</p>
+      </article>
+    `;
+  }).join("") || empty("这个季度还没有能力观察记录");
+}
+
+function scoreAverage(score) {
+  const values = ["professional", "analysis", "execution", "collaboration", "growthMindset"].map((key) => Number(score[key] || 0));
+  return values.reduce((sum, value) => sum + value, 0) / values.length;
+}
+
+function scoreBar(label, value) {
+  const percent = Math.max(0, Math.min(100, Number(value || 0) * 20));
+  return `<div class="score-bar"><span>${label}</span><div class="bar-track"><span style="width:${percent}%"></span></div><strong>${value || 0}</strong></div>`;
+}
+
+function renderGoals() {
+  document.getElementById("goalRows").innerHTML = visibleItems(state.goals).map((goal) => `
+    <tr>
+      <td>${memberName(goal.memberId)}</td><td>${goal.periodType}</td><td>${goal.business}</td><td>${goal.dimension}</td><td>${goal.targetValue || "-"}</td><td>${goal.description}</td>
+      <td><span class="status ${statusClass(goal.status)}">${goal.status}</span></td>
+      <td><button class="small-btn" data-action="edit-goal" data-id="${goal.id}">编辑</button>${roleCan("editGoals") ? `<button class="danger-btn" data-action="delete-goal" data-id="${goal.id}">删除</button>` : ""}</td>
+    </tr>
+  `).join("");
+  document.getElementById("changeList").innerHTML = visibleItems(state.changes).map((change) => `
+    <article class="list-item"><h4>${memberName(change.memberId)} · ${goalName(change.goalId)}</h4><p>${change.date}</p><p><strong>原目标：</strong>${change.before}</p><p><strong>新目标：</strong>${change.after}</p><p>${change.reason || "未填写调整说明"}</p></article>
+  `).join("") || empty("目标还没有调整记录");
+}
+
+function renderTasks() {
+  const statuses = ["未开始", "进行中", "阻塞", "待确认", "已完成"];
+  const memberFilter = document.getElementById("taskMemberFilter").value;
+  const statusFilter = document.getElementById("taskStatusFilter").value;
+  const periodFilter = document.getElementById("taskPeriodFilter").value;
+  let tasks = visibleItems(state.tasks);
+  tasks = filterTasksByPeriod(tasks, periodFilter);
+  if (memberFilter !== "all") tasks = tasks.filter((task) => task.memberId === memberFilter);
+  if (statusFilter !== "all") tasks = tasks.filter((task) => task.status === statusFilter);
+  document.getElementById("taskStats").innerHTML = renderMiniTaskStats(tasks);
+  document.getElementById("memberProgressChart").innerHTML = renderMemberProgressChart(tasks);
+  document.getElementById("taskTimeline").innerHTML = renderTaskTimeline(tasks);
+  document.getElementById("taskBoard").innerHTML = statuses.map((status) => `<section class="kanban-col"><h3>${status}</h3>${tasks.filter((task) => task.status === status).map(renderTaskCard).join("") || empty("这一列先空着")}</section>`).join("");
+  document.querySelectorAll("[data-task-action]").forEach((button) => button.addEventListener("click", () => handleTaskAction(button.dataset.taskAction, button.dataset.id)));
+  document.querySelectorAll("[data-task-status]").forEach((select) => select.addEventListener("change", () => updateTaskStatus(select.dataset.taskStatus, select.value)));
+}
+
+function renderMiniTaskStats(tasks) {
+  const stats = [["可见任务", tasks.length], ["已完成", tasks.filter((task) => task.status === "已完成").length], ["阻塞", tasks.filter((task) => task.status === "阻塞").length], ["待确认", tasks.filter((task) => task.status === "待确认" || task.pending).length], ["高优先级", tasks.filter((task) => task.priority === "高").length]];
+  return stats.map(([label, value]) => `<article class="mini-metric"><span>${label}</span><strong>${value}</strong></article>`).join("");
+}
+
+function renderMemberProgressChart(tasks) {
+  const members = visibleMembers().filter((member) => tasks.some((task) => task.memberId === member.id));
+  if (!members.length) return empty("还没有足够的数据形成节奏图");
+  const points = members.map((member) => {
+    const memberTasks = tasks.filter((task) => task.memberId === member.id);
+    const done = memberTasks.filter((task) => task.status === "已完成").length;
+    const blocked = memberTasks.filter((task) => task.status === "阻塞").length;
+    const pending = memberTasks.filter((task) => task.status === "待确认").length;
+    const score = memberTasks.length ? Math.max(8, Math.round(((done + pending * 0.6 - blocked * 0.4) / memberTasks.length) * 100)) : 0;
+    return { member, score: Math.min(100, score), total: memberTasks.length, done, blocked };
+  });
+  const polyline = points.map((item, index) => `${points.length === 1 ? 50 : 8 + index * (84 / (points.length - 1))},${92 - item.score * 0.78}`).join(" ");
+  return `<svg class="chart-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline points="${polyline}" fill="none" stroke="#f0782a" stroke-width="3" vector-effect="non-scaling-stroke"></polyline>${points.map((item, index) => `<circle cx="${points.length === 1 ? 50 : 8 + index * (84 / (points.length - 1))}" cy="${92 - item.score * 0.78}" r="2.6" fill="#168c89"></circle>`).join("")}</svg><div class="chart-legend">${points.map((item) => `<div class="legend-item"><strong>${item.member.name}</strong><span>进度 ${item.score}% · ${item.done}/${item.total} 完成 · 阻塞 ${item.blocked}</span></div>`).join("")}</div>`;
+}
+
+function renderTaskTimeline(tasks) {
+  const sorted = [...tasks].sort((a, b) => String(a.due || "").localeCompare(String(b.due || "")));
+  if (!sorted.length) return empty("还没有排上时间轴的任务");
+  return sorted.map((task) => `<article class="timeline-item ${statusClass(task.status)}"><div class="timeline-dot"></div><div><h4>${task.due || "未设截止"} · ${task.title}</h4><p>${memberName(task.memberId)} · ${task.business} · ${task.priority}优先级 · ${task.status}</p><p>${task.description || "未填写任务说明"}</p></div></article>`).join("");
+}
+
+function renderTaskCard(task) {
+  const notes = task.notes?.filter((note) => roleCan("viewSensitive") || !note.startsWith("主管备注")) || [];
+  return `<article class="task-card"><div class="card-head"><h4>${task.title}</h4>${roleCan("createTasks") ? `<button class="small-btn" data-action="edit-task" data-id="${task.id}">编辑</button>` : ""}</div><p>${memberName(task.memberId)} · ${task.business} · ${task.priority}优先级</p><p>截止：${task.due}</p><p>${task.description || "未填写任务说明"}</p>${notes.map((note) => `<p>${note}</p>`).join("")}<div class="task-actions"><label class="status-select"><span>进度</span><select data-task-status="${task.id}">${taskStatusOptions(task.status)}</select></label><button class="small-btn" data-task-action="note" data-id="${task.id}">添加备注</button><button class="small-btn" data-task-action="confirm" data-id="${task.id}">确认完成</button></div></article>`;
+}
+
+function taskStatusOptions(current) {
+  return ["未开始", "进行中", "阻塞", "待确认", "已完成"].map((status) => `<option value="${status}" ${status === current ? "selected" : ""}>${status}</option>`).join("");
+}
+
+function renderDaily() {
+  const { start, end } = currentDailyRange();
+  const memberFilter = document.getElementById("dailyMemberFilter").value;
+  let reports = visibleItems(state.dailyReports);
+  reports = reports.filter((item) => item.date >= start && item.date <= end);
+  if (memberFilter !== "all") reports = reports.filter((item) => item.memberId === memberFilter);
+  document.getElementById("dailyList").innerHTML = reports.map(renderDailyItem).join("") || empty("这个时间段还没有日报");
+}
+
+function renderDailyItem(report) {
+  return `
+    <article class="daily-card">
+      <section class="daily-content">
+        <div class="card-head">
+          <div><h4>${memberName(report.memberId)} · ${report.date}</h4><p class="meta">最新日报内容</p></div>
+          ${roleCan("manageDaily") ? `<button class="small-btn" data-manager-remark="${report.id}">管理备注</button>` : ""}
+        </div>
+        <div class="daily-section"><h5>昨日数据</h5><p>${formatText(report.yesterdayData)}</p>${renderImages(report.yesterdayImages)}</div>
+        ${report.specialSituation || report.specialImages?.length ? `<div class="special-box"><h5>特殊情况</h5><p>${formatText(report.specialSituation)}</p>${renderImages(report.specialImages)}</div>` : ""}
+      </section>
+      <aside class="daily-todos">
+        ${report.managerRemark ? `<div class="manager-note sensitive"><strong>管理备注：</strong>${report.managerRemark}</div>` : ""}
+        <h4>今日 todolist</h4>
+        <ul class="todo-list">${report.tasks.map((task) => renderDailyTask(report, task)).join("")}</ul>
+      </aside>
+    </article>
+  `;
+}
+
+function renderDailyTask(report, task) {
+  const checked = task.status === "done" ? "checked" : "";
+  const statusText = { open: "进行中", done: "已完成", delayed: "已延期", suspended: "已挂起" }[task.status] || "进行中";
+  return `<li class="daily-task ${task.status}">
+    <div class="todo-row todo-main">
+      <label class="todo-title"><input type="checkbox" ${checked} data-daily-task="toggle" data-report-id="${report.id}" data-task-id="${task.id}"> <span>${task.text}</span></label>
+      <span class="tag">${statusText}</span>
+    </div>
+    <div class="todo-row todo-meta">
+      <span class="task-remark">deadline：${task.delayDate || "未设置"}</span>
+      <div class="todo-actions">
+        <button class="small-btn" data-daily-task="delay" data-report-id="${report.id}" data-task-id="${task.id}">延期</button>
+        <button class="secondary-btn" data-daily-task="suspend" data-report-id="${report.id}" data-task-id="${task.id}">挂起</button>
+      </div>
+    </div>
+    ${task.remark ? `<div class="task-remark todo-note">备注：${task.remark}</div>` : ""}
+  </li>`;
+}
+
+function renderImages(images = []) {
+  if (!images.length) return "";
+  return `<div class="image-grid">${images.map((image) => `<img src="${image.src}" alt="${image.name || "日报图片"}">`).join("")}</div>`;
+}
+
+function renderRisks() {
+  document.getElementById("riskRules").innerHTML = state.riskRules.map((rule) => `<article class="list-item"><h4>${rule.name} <span class="tag ${levelClass(rule.level)}">${rule.level}</span></h4><p>${rule.business} · ${rule.enabled}</p><p><strong>触发：</strong>${rule.condition}</p><p><strong>处理：</strong>${rule.action || "还没有写处理方式"}</p></article>`).join("") || empty("还没有关注规则");
+  document.getElementById("alertList").innerHTML = visibleItems(state.alerts, "ownerId").map(renderAlert).join("") || empty("暂时没有需要跟进的提醒");
+  document.querySelectorAll("[data-alert-done]").forEach((button) => button.addEventListener("click", () => {
+    if (!roleCan("canConfirm")) return alert("这个提醒先交给负责人确认。");
+    const alertItem = state.alerts.find((item) => item.id === button.dataset.alertDone);
+    alertItem.status = "已处理";
+    saveState();
+    render();
+    showCareToast("提醒已处理");
+  }));
+}
+
+function renderReviews() {
+  const monthFilter = document.getElementById("reviewMonthFilter").value;
+  const memberFilter = document.getElementById("reviewMemberFilter").value;
+  let reviews = visibleItems(state.reviews);
+  if (monthFilter) reviews = reviews.filter((review) => review.month === monthFilter);
+  if (memberFilter !== "all") reviews = reviews.filter((review) => review.memberId === memberFilter);
+  document.getElementById("reviewList").innerHTML = reviews.map((review) => `
+    <article class="list-item">
+      <div class="card-head">
+        <div>
+          <h4>${review.month} · ${memberName(review.memberId)}</h4>
+          ${renderOkrReadOnly(parseOkr(review.okrJson))}
+          <p><strong>员工自评/计划：</strong>${review.selfSummary || "未填写"}</p>
+          <p class="sensitive"><strong>管理评价：</strong>${review.rating || "待评价"} ${review.reviewer ? `· ${review.reviewer}` : ""}</p>
+          <p class="sensitive"><strong>评价说明：</strong>${review.managerComment || "未填写"}</p>
+          <p class="sensitive"><strong>培养与改进：</strong>${review.growth || "未填写"}</p>
+        </div>
+        <div class="row-actions"><button class="small-btn" data-action="edit-review" data-id="${review.id}">编辑</button>${roleCan("editReviews") ? `<button class="danger-btn" data-action="delete-review" data-id="${review.id}">删除</button>` : ""}</div>
+      </div>
+    </article>
+  `).join("") || empty("这个时间段还没有复盘内容");
+}
+
+function renderOkrReadOnly(objectives) {
+  return `<div class="okr-readonly">${objectives.map((objective, oi) => `
+    <section class="okr-objective-view">
+      <h5>O${oi + 1}</h5>
+      <p class="okr-objective-text">${objective.text || "未填写"}</p>
+      <div class="okr-kr-view-list">
+        ${objective.krs.map((kr, ki) => `
+          <article class="okr-kr-view">
+            <div class="okr-kr-title"><strong>KR${ki + 1}</strong><span>${Number(kr.weight || 0)}%</span></div>
+            <p>${kr.text || "未填写"}</p>
+            <div class="tactic-pills">${kr.tactics.map((tactic) => `<span>${tactic.text || "未填写打法"}</span>`).join("")}</div>
+          </article>
+        `).join("")}
+      </div>
+    </section>
+  `).join("")}</div>`;
+}
+
+function renderPermissions() {
+  document.getElementById("permissionRows").innerHTML = permissionMatrix.filter(([role]) => roleRank[role] <= permissions[currentRole].rank).map(([, roleName, write, read, limit]) => `<tr><td>${roleName}</td><td>${write}</td><td>${read}</td><td>${limit}</td></tr>`).join("");
+}
+
+function renderAlert(alertItem) {
+  return `<article class="list-item"><h4>${alertItem.title} <span class="tag ${levelClass(alertItem.level)}">${alertItem.level}</span></h4><p>${memberName(alertItem.ownerId)} · ${alertItem.status}</p><p>${alertItem.detail}</p><button class="small-btn" data-alert-done="${alertItem.id}">标记已处理</button></article>`;
+}
+
+async function handleImageInput(event) {
+  const key = event.target.dataset.imageInput;
+  const files = [...event.target.files];
+  const loaded = await Promise.all(files.map(fileToImage));
+  dailyImageDraft[key] = dailyImageDraft[key].concat(loaded);
+  renderImagePreviews();
+  event.target.value = "";
+}
+
+function fileToImage(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve({ name: file.name, src: reader.result });
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+function renderImagePreviews() {
+  ["yesterdayImages", "specialImages"].forEach((key) => {
+    const container = document.querySelector(`[data-image-preview="${key}"]`);
+    if (container) container.innerHTML = renderImages(dailyImageDraft[key]);
+  });
+}
+
+function renderDailyTaskEditor() {
+  const editor = document.getElementById("dailyTaskEditor");
+  if (!editor) return;
+  editor.innerHTML = dailyTaskDraft.map((task) => `
+    <div class="daily-task-edit" data-draft-id="${task.id}">
+      <label class="field required"><span>任务内容</span><input value="${escapeAttr(task.text)}" data-daily-draft="text" required></label>
+      <label class="field"><span>deadline</span><input type="date" value="${task.deadline || todayIso}" data-daily-draft="deadline"></label>
+      <button class="danger-btn" type="button" data-remove-daily-draft="${task.id}">删除</button>
+    </div>
+  `).join("");
+  editor.querySelectorAll("[data-daily-draft]").forEach((input) => input.addEventListener("input", syncDailyTaskDraftFromDom));
+  editor.querySelectorAll("[data-remove-daily-draft]").forEach((button) => button.addEventListener("click", () => {
+    dailyTaskDraft = dailyTaskDraft.filter((task) => task.id !== button.dataset.removeDailyDraft);
+    if (!dailyTaskDraft.length) dailyTaskDraft.push({ id: uid("draft"), text: "", deadline: document.querySelector("#dailyForm input[name='date']").value || todayIso });
+    renderDailyTaskEditor();
+  }));
+  syncDailyTaskHidden();
+}
+
+function syncDailyTaskDraftFromDom() {
+  document.querySelectorAll(".daily-task-edit").forEach((row) => {
+    const task = dailyTaskDraft.find((item) => item.id === row.dataset.draftId);
+    if (!task) return;
+    task.text = row.querySelector('[data-daily-draft="text"]').value.trim();
+    task.deadline = row.querySelector('[data-daily-draft="deadline"]').value || document.querySelector("#dailyForm input[name='date']").value || todayIso;
+  });
+  const valid = dailyTaskDraft.some((task) => task.text);
+  syncDailyTaskHidden();
+  if (!valid) alert("今天至少留下一件准备推进的事吧。");
+  return valid;
+}
+
+function syncDailyTaskHidden() {
+  const field = document.querySelector("#dailyForm input[name='todayTasks']");
+  if (field) field.value = dailyTaskDraft.filter((task) => task.text).map((task) => `${task.text}|${task.deadline}`).join("\n");
+}
+
+async function handlePasteImage(event) {
+  const items = [...(event.clipboardData?.items || [])].filter((item) => item.type.startsWith("image/"));
+  if (!items.length) return;
+  event.preventDefault();
+  const targetKey = event.target?.name === "specialSituation" ? "specialImages" : "yesterdayImages";
+  const images = await Promise.all(items.map((item, index) => fileToImage(item.getAsFile() || new File([], `paste-${index}.png`, { type: item.type }))));
+  dailyImageDraft[targetKey] = dailyImageDraft[targetKey].concat(images);
+  renderImagePreviews();
+}
+
+function newObjective() {
+  return { id: uid("o"), text: "", krs: [newKr()] };
+}
+
+function newKr() {
+  return { id: uid("kr"), text: "", weight: 100, tactics: [newTactic()] };
+}
+
+function newTactic() {
+  return { id: uid("ta"), text: "" };
+}
+
+function parseOkr(json) {
+  try {
+    const parsed = JSON.parse(json || "[]");
+    return Array.isArray(parsed) && parsed.length ? parsed : [newObjective()];
+  } catch {
+    return [newObjective()];
+  }
+}
+
+function renderOkrBuilder() {
+  const builder = document.getElementById("okrBuilder");
+  builder.innerHTML = okrDraft.map((objective, oi) => `
+    <section class="okr-objective">
+      <div class="okr-head"><label class="field required"><span>O${oi + 1}</span><input value="${escapeAttr(objective.text)}" data-okr-input="objective" data-o-id="${objective.id}" required></label><button class="danger-btn" type="button" data-okr-action="delete-o" data-o-id="${objective.id}">删除O</button></div>
+      <div class="okr-kr-list">${objective.krs.map((kr, ki) => `
+        <div class="okr-kr-card">
+          <div class="okr-grid">
+            <label class="field required"><span>KR${ki + 1}</span><input value="${escapeAttr(kr.text)}" data-okr-input="kr" data-o-id="${objective.id}" data-kr-id="${kr.id}" required></label>
+            <label class="field required"><span>权重%</span><input type="number" min="0" max="100" value="${Number(kr.weight || 0)}" data-okr-input="weight" data-o-id="${objective.id}" data-kr-id="${kr.id}" required></label>
+          </div>
+          <div class="tactic-list">${kr.tactics.map((tactic, ti) => `<div class="tactic-row"><label class="field required"><span>打法${ti + 1}</span><input value="${escapeAttr(tactic.text)}" data-okr-input="tactic" data-o-id="${objective.id}" data-kr-id="${kr.id}" data-tactic-id="${tactic.id}" required></label><button class="danger-btn" type="button" data-okr-action="delete-tactic" data-o-id="${objective.id}" data-kr-id="${kr.id}" data-tactic-id="${tactic.id}">删除</button></div>`).join("")}</div>
+          <div class="row-actions"><button class="secondary-btn" type="button" data-okr-action="add-tactic" data-o-id="${objective.id}" data-kr-id="${kr.id}">新增打法</button><button class="danger-btn" type="button" data-okr-action="delete-kr" data-o-id="${objective.id}" data-kr-id="${kr.id}">删除KR</button></div>
+        </div>
+      `).join("")}</div>
+      <button class="secondary-btn" type="button" data-okr-action="add-kr" data-o-id="${objective.id}">新增KR</button>
+    </section>
+  `).join("");
+  builder.querySelectorAll("[data-okr-input]").forEach((input) => input.addEventListener("input", syncOkrDraftFromDom));
+  updateOkrWeightHint();
+}
+
+function syncOkrDraftFromDom() {
+  document.querySelectorAll("[data-okr-input]").forEach((input) => {
+    const objective = okrDraft.find((item) => item.id === input.dataset.oId);
+    if (!objective) return;
+    if (input.dataset.okrInput === "objective") objective.text = input.value;
+    const kr = objective.krs.find((item) => item.id === input.dataset.krId);
+    if (input.dataset.okrInput === "kr" && kr) kr.text = input.value;
+    if (input.dataset.okrInput === "weight" && kr) kr.weight = Number(input.value || 0);
+    const tactic = kr?.tactics.find((item) => item.id === input.dataset.tacticId);
+    if (input.dataset.okrInput === "tactic" && tactic) tactic.text = input.value;
+  });
+  updateOkrWeightHint();
+}
+
+function handleOkrAction(action, oId, krId, tacticId) {
+  syncOkrDraftFromDom();
+  const objective = okrDraft.find((item) => item.id === oId);
+  const kr = objective?.krs.find((item) => item.id === krId);
+  if (action === "add-kr" && objective) objective.krs.push(newKr());
+  if (action === "delete-o") okrDraft = okrDraft.filter((item) => item.id !== oId);
+  if (action === "delete-kr" && objective) objective.krs = objective.krs.filter((item) => item.id !== krId);
+  if (action === "add-tactic" && kr) kr.tactics.push(newTactic());
+  if (action === "delete-tactic" && kr) kr.tactics = kr.tactics.filter((item) => item.id !== tacticId);
+  if (!okrDraft.length) okrDraft.push(newObjective());
+  okrDraft.forEach((objectiveItem) => {
+    if (!objectiveItem.krs.length) objectiveItem.krs.push(newKr());
+    objectiveItem.krs.forEach((krItem) => {
+      if (!krItem.tactics.length) krItem.tactics.push(newTactic());
+    });
+  });
+  renderOkrBuilder();
+}
+
+function okrWeightTotal() {
+  return okrDraft.reduce((sum, objective) => sum + objective.krs.reduce((krSum, kr) => krSum + Number(kr.weight || 0), 0), 0);
+}
+
+function updateOkrWeightHint() {
+  const total = okrWeightTotal();
+  const hint = document.getElementById("okrWeightHint");
+  if (!hint) return;
+  hint.textContent = `KR 权重合计：${total}%（必须等于 100%）`;
+  hint.classList.toggle("bad", total !== 100);
+}
+
+function validateOkrDraft() {
+  syncOkrDraftFromDom();
+  const total = okrWeightTotal();
+  if (total !== 100) {
+    alert(`KR 权重现在是 ${total}%，调到 100% 会更方便复盘。`);
+    return false;
+  }
+  const incomplete = okrDraft.some((objective) => !objective.text.trim() || objective.krs.some((kr) => !kr.text.trim() || kr.tactics.some((tactic) => !tactic.text.trim())));
+  if (incomplete) {
+    alert("O、KR 和打法先补完整，后面回看才有上下文。");
+    return false;
+  }
+  document.querySelector("#reviewForm input[name='okrJson']").value = JSON.stringify(okrDraft);
+  return true;
+}
+
+function handleDailyTaskAction(action, reportId, taskId) {
+  const report = state.dailyReports.find((item) => item.id === reportId);
+  const task = report?.tasks.find((item) => item.id === taskId);
+  if (!report || !task) return;
+  if (isLimitedScopeItem(report.memberId)) return alert("先处理自己范围内的日报任务就好。");
+  if (action === "toggle") {
+    task.status = task.status === "done" ? "open" : "done";
+    if (task.status === "done") task.delayDate = "";
+  }
+  if (action === "delay") {
+    const delayDate = prompt("延期到哪一天？格式：YYYY-MM-DD", task.delayDate || todayIso);
+    if (!delayDate) return;
+    const remark = prompt("延期备注", task.remark || "");
+    task.status = "delayed";
+    task.delayDate = delayDate;
+    task.remark = remark || "";
+  }
+  if (action === "suspend") {
+    const remark = prompt("挂起备注", task.remark || "");
+    task.status = "suspended";
+    task.delayDate = "";
+    task.remark = remark || "";
+  }
+  saveState();
+  render();
+  showCareToast("日报任务已更新");
+}
+
+function handleManagerRemark(reportId) {
+  if (!roleCan("manageDaily")) return alert("这个反馈入口先留给主管或组长。");
+  const report = state.dailyReports.find((item) => item.id === reportId);
+  if (!report) return;
+  const remark = prompt("写一点反馈或任务调整建议", report.managerRemark || "");
+  if (remark === null) return;
+  report.managerRemark = remark;
+  saveState();
+  render();
+  showCareToast("反馈已留下");
+}
+
+function delayedTasksFor(memberId, date) {
+  return state.dailyReports.filter((report) => report.memberId === memberId).flatMap((report) => report.tasks).filter((task) => task.status === "delayed" && task.delayDate === date);
+}
+
+function unresolvedPreviousDaily(memberId, date) {
+  const previous = addDays(date, -1);
+  const report = state.dailyReports.find((item) => item.memberId === memberId && item.date === previous);
+  if (!report) return null;
+  const hasOpen = report.tasks.some((task) => task.status === "open" || task.status === "delayed");
+  return hasOpen ? report : null;
+}
+
+function addDays(date, offset) {
+  const value = new Date(`${date}T00:00:00`);
+  value.setDate(value.getDate() + offset);
+  return value.toISOString().slice(0, 10);
+}
+
+function currentDailyRange() {
+  const type = document.getElementById("dailyPeriodType")?.value || "day";
+  const startInput = document.getElementById("dailyStartDate");
+  const endInput = document.getElementById("dailyEndDate");
+  if (type === "custom") return { start: startInput.value || todayIso, end: endInput.value || startInput.value || todayIso };
+  const base = startInput.value || todayIso;
+  if (type === "day") return { start: base, end: base };
+  if (type === "week") return weekRange(base);
+  if (type === "month") return monthRange(base);
+  return { start: "0000-01-01", end: "9999-12-31" };
+}
+
+function syncDailyPeriodInputs() {
+  const type = document.getElementById("dailyPeriodType").value;
+  const startInput = document.getElementById("dailyStartDate");
+  const endInput = document.getElementById("dailyEndDate");
+  const base = startInput.value || todayIso;
+  const range = type === "week" ? weekRange(base) : type === "month" ? monthRange(base) : { start: base, end: base };
+  if (type !== "custom") {
+    startInput.value = range.start;
+    endInput.value = range.end;
+  }
+}
+
+function weekRange(date) {
+  const value = new Date(`${date}T00:00:00`);
+  const day = value.getDay() || 7;
+  const start = new Date(value);
+  start.setDate(value.getDate() - day + 1);
+  const end = new Date(start);
+  end.setDate(start.getDate() + 6);
+  return { start: start.toISOString().slice(0, 10), end: end.toISOString().slice(0, 10) };
+}
+
+function monthRange(date) {
+  const value = new Date(`${date}T00:00:00`);
+  const start = new Date(value.getFullYear(), value.getMonth(), 1);
+  const end = new Date(value.getFullYear(), value.getMonth() + 1, 0);
+  return { start: start.toISOString().slice(0, 10), end: end.toISOString().slice(0, 10) };
+}
+
+function currentQuarter() {
+  const date = new Date(`${todayIso}T00:00:00`);
+  const q = Math.floor(date.getMonth() / 3) + 1;
+  return `${date.getFullYear()} Q${q}`;
+}
+
+function quarterOptions() {
+  const date = new Date(`${todayIso}T00:00:00`);
+  const year = date.getFullYear();
+  return [`${year} Q1`, `${year} Q2`, `${year} Q3`, `${year} Q4`];
+}
+
+function filterTasksByPeriod(tasks, period) {
+  if (period === "all") return tasks;
+  const range = period === "day" ? { start: todayIso, end: todayIso } : period === "week" ? weekRange(todayIso) : monthRange(todayIso);
+  return tasks.filter((task) => task.due >= range.start && task.due <= range.end);
+}
+
+function handleTaskAction(action, id) {
+  const task = state.tasks.find((item) => item.id === id);
+  if (!task) return;
+  if (action === "note") {
+    if (isLimitedScopeItem(task.memberId)) return alert("先给自己的任务补充说明就好。");
+    const note = prompt("补充一点公开说明");
+    if (!note) return;
+    task.notes.push(`公开备注：${note}`);
+  }
+  if (action === "confirm") {
+    if (!roleCan("canConfirm")) {
+      task.pending = true;
+      saveState();
+      render();
+      return alert("完成确认先交给主管或组长来点一下。");
+    }
+    task.status = "已完成";
+    task.pending = false;
+    task.notes.push(`主管备注：${new Date().toLocaleString()} 已确认完成。`);
+  }
+  saveState();
+  render();
+  showCareToast("任务信息已更新");
+}
+
+function updateTaskStatus(id, status) {
+  const task = state.tasks.find((item) => item.id === id);
+  if (!task) return;
+  if (isLimitedScopeItem(task.memberId)) {
+    render();
+    return alert("先更新自己范围内的任务就好。");
+  }
+  task.status = status;
+  task.pending = ["已完成", "待确认"].includes(status) && !roleCan("canConfirm");
+  task.notes.push(`公开备注：${new Date().toLocaleString()} 更新状态为 ${status}`);
+  saveState();
+  render();
+  showCareToast("任务进度已更新");
+}
+
+function exportDailyByDate() {
+  if (!roleCan("exportDaily")) return alert("这个视角暂时不用导出日报。");
+  const { start, end } = currentDailyRange();
+  const memberFilter = document.getElementById("dailyMemberFilter").value;
+  let reports = visibleItems(state.dailyReports).filter((item) => item.date >= start && item.date <= end);
+  if (memberFilter !== "all") reports = reports.filter((item) => item.memberId === memberFilter);
+  if (permissions[currentRole].scope === "self") reports = reports.filter((item) => item.memberId === currentUserId());
+  if (!reports.length) return alert("当前条件下没有可导出的日报。");
+  const csv = [["日期", "成员", "昨日数据", "今日任务", "特殊情况", "管理备注"], ...reports.map((item) => [item.date, memberName(item.memberId), item.yesterdayData, item.tasks.map((task) => `${task.text}(${task.status})`).join("；"), item.specialSituation || "", item.managerRemark || ""])].map((row) => row.map(csvCell).join(",")).join("\r\n");
+  const blob = new Blob([`\ufeff${csv}`], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `推广三组日报_${start}_${end}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+function csvCell(value) {
+  return `"${String(value ?? "").replace(/"/g, '""')}"`;
+}
+
+function formatText(value) {
+  return String(value || "").replace(/\n/g, "<br>");
+}
+
+function escapeAttr(value) {
+  return String(value || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+}
+
+function statusClass(status) {
+  return { "未开始": "status-new", "进行中": "status-active", "阻塞": "status-blocked", "待确认": "status-pending", "已完成": "status-done", "有风险": "status-blocked" }[status] || "";
+}
+
+function levelClass(level) {
+  return { "黄色": "level-yellow", "橙色": "level-orange", "红色": "level-red" }[level] || "";
+}
+
+function empty(text) {
+  return `<p class="meta">${text}</p>`;
+}
+
+init();
+
+</script>
+</body>
+</html>
+
